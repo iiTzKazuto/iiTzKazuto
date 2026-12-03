@@ -32,6 +32,7 @@ My projects follow real workflows: clean the data, load it into a database, chec
 | [**Marketing Analytics Database**](https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/02-marketing-analytics-database) | Measured ROAS, CAC, customer segments, and A/B tests across 8 channels and 31 campaigns | MySQL |
 | [**Fund and Transaction Tracker**](https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/03-fund-transaction-tracker) | Built SQL checks that catch duplicate trades, wrong amounts, and oversold positions | MySQL |
 | [**Employee Management Database**](https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/04-employee-management-database) | Designed a 4-table HR and payroll database with keys, constraints, and reports | MySQL |
+| [**Shopee Customer Reviews & Purchase Decision Analysis**](https://github.com/iiTzKazuto/shopee-customer-reviews-analysis) | Analyzed the relationship between online customer reviews and purchase decisions (Pearson correlation, linear regression, weighted means, Cronbach’s Alpha) on pilot survey data (N=40) | Python, pandas, SciPy, statsmodels |
 
 All data in these projects is simulated. No real customers or companies.
 
