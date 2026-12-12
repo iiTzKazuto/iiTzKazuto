@@ -1,5 +1,231 @@
 <!DOCTYPE html>
-<html>
-  <head><title>Abraham's Portfolio</title></head>
-  <body><h1>Hello, it works!</h1></body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abraham E. Boncocan | Data & Marketing Analytics</title>
+<meta name="description" content="Portfolio of Abraham E. Boncocan, a Marketing Management student and DataCamp Associate Data Analyst turning messy data into clear marketing decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--mute:#6b6b6b;--line:#d9d9d9;--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#fff;--mute:#9a9a9a;--line:#2b2b2b}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;padding:26px 0;font-size:15px}
+nav a{text-decoration:none;margin-left:24px}
+nav a:first-child{margin-left:0;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding:clamp(56px,11vw,140px) 0 clamp(56px,9vw,110px)}
+h1{font:400 clamp(54px,11vw,148px)/.92 var(--serif);letter-spacing:-.02em}
+.tag{margin-top:34px;max-width:19ch;font:400 clamp(26px,4vw,44px)/1.12 var(--serif);min-height:2.3em}
+.meta{margin-top:30px;color:var(--mute);max-width:56ch}
+.meta b{color:var(--fg);font-weight:500}
+.links{margin-top:26px;display:flex;gap:26px;flex-wrap:wrap}
+.links a{font-weight:500;text-underline-offset:5px}
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(34px,5vw,56px)/1 var(--serif);margin-bottom:44px;letter-spacing:-.01em}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:56px}
+.about p+p{margin-top:18px}
+.goal{font:italic 400 clamp(24px,3vw,32px)/1.2 var(--serif);border-left:2px solid var(--fg);padding-left:22px;align-self:start}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.num{font:400 clamp(50px,7vw,92px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat p{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.45}
+.note{margin-top:36px;color:var(--mute);font-size:14px}
+.work a.row{display:grid;grid-template-columns:1.2fr 1.6fr 1fr;gap:28px;padding:26px 18px;margin:0 -18px;border-top:1px solid var(--line);text-decoration:none;transition:background .25s,color .25s}
+.work a.row:last-child{border-bottom:1px solid var(--line)}
+.work a.row:hover,.work a.row:focus-visible{background:var(--fg);color:var(--bg)}
+.work a.row:hover .tools,.work a.row:focus-visible .tools{color:var(--bg);opacity:.7}
+.row h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif)}
+.row p{font-size:15.5px}
+.tools{color:var(--mute);font-size:14px;transition:color .25s}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+.skills h3{font-size:15px;font-weight:600;margin-bottom:8px}
+.skills p{color:var(--mute);font-size:16px}
+.job{display:grid;grid-template-columns:240px 1fr;gap:12px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{color:var(--mute);font-size:15px}
+.job h3{font:400 28px/1.15 var(--serif)}
+.job .co{color:var(--mute);margin-bottom:10px}
+.job ul{padding-left:18px}
+.job li{margin-top:4px;font-size:16px}
+.certs{columns:2;column-gap:56px;list-style:none}
+.certs li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.certs span{color:var(--mute);font-size:14px;display:block}
+.contact{padding-bottom:70px}
+.mail{display:inline-block;font:400 clamp(30px,6.4vw,84px)/1.05 var(--serif);text-decoration:none;border-bottom:2px solid var(--fg);word-break:break-all;transition:opacity .2s}
+.mail:hover{opacity:.55}
+footer{padding:0 0 44px;color:var(--mute);font-size:14px}
+@media (max-width:760px){
+.about,.skills{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr;gap:40px 24px}
+.work a.row{grid-template-columns:1fr;gap:8px}
+.job{grid-template-columns:1fr}
+.certs{columns:1}
+nav a{margin-left:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Primary">
+    <a href="#top">Abraham Boncocan</a>
+    <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Abraham E. Boncocan</h1>
+    <p class="tag" id="tag" data-text="Turning messy data into clear marketing decisions." aria-label="Turning messy data into clear marketing decisions.">Turning messy data into clear marketing decisions.</p>
+    <p class="meta"><b>Marketing Management student</b> at New Era University and <b>DataCamp Associate Data Analyst</b>. Open to work in data analytics, marketing analytics, and data-informed marketing.</p>
+    <div class="links">
+      <a href="mailto:abraham.ramyramy@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/abraham-boncocan-004865194" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/iiTzKazuto" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>I study Marketing Management (BSBA, 137 units) and build my analytics skills in SQL, Python, Excel, and Power BI. My projects follow real workflows: clean the data, load it into a database, check it, and explain what it means for the business.</p>
+        <p>Before analytics, I ran sales, inventory, and e-commerce work, including founding FurVanna on Shopify. That is where I learned how market insight turns into strategy and measurable results.</p>
+      </div>
+      <p class="goal">Use data to understand customers better, support smarter decisions, and drive growth.</p>
+    </div>
+  </section>
+
+  <section id="impact">
+    <h2>Impact</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" data-to="16000" data-suffix="+">0</div><p>rows of raw bank data cleaned and loaded into a 6-table MySQL database</p></div>
+      <div class="stat"><div class="num" data-to="38">0</div><p>SQL queries for reconciliation, fraud flags, and loan risk</p></div>
+      <div class="stat"><div class="num" data-to="22">0</div><p>accounts found that did not match their transactions</p></div>
+      <div class="stat"><div class="num" data-to="5.7" data-dec="1" data-suffix="x">0</div><p>ROAS from organic search, against 0.18x from TikTok ads</p></div>
+    </div>
+    <p class="note">Business datasets in these projects are simulated. No real customers or companies.</p>
+  </section>
+
+  <section id="work" class="work">
+    <h2>Selected work</h2>
+    <a class="row" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/01-bank-operations-excel-to-mysql" target="_blank" rel="noopener">
+      <h3>Bank Operations: Messy Excel to MySQL</h3><p>Cleaned 16,000+ rows of raw bank data, loaded a 6-table database, and wrote 38 queries for reconciliation, fraud flags, and loan risk.</p><span class="tools">Excel, MySQL</span></a>
+    <a class="row" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/02-marketing-analytics-database" target="_blank" rel="noopener">
+      <h3>Marketing Analytics Database</h3><p>Measured ROAS, CAC, customer segments, and A/B tests across 8 channels and 31 campaigns.</p><span class="tools">MySQL</span></a>
+    <a class="row" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/03-fund-transaction-tracker" target="_blank" rel="noopener">
+      <h3>Fund and Transaction Tracker</h3><p>Built SQL checks that catch duplicate trades, wrong amounts, and oversold positions.</p><span class="tools">MySQL</span></a>
+    <a class="row" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/04-employee-management-database" target="_blank" rel="noopener">
+      <h3>Employee Management Database</h3><p>Designed a 4-table HR and payroll database with keys, constraints, and reports.</p><span class="tools">MySQL</span></a>
+    <a class="row" href="https://github.com/iiTzKazuto/shopee-customer-reviews-analysis" target="_blank" rel="noopener">
+      <h3>Shopee Customer Reviews & Purchase Decision</h3><p>Tested how online reviews relate to purchase decisions using correlation, regression, and reliability checks on pilot survey data (N=40).</p><span class="tools">Python, pandas, SciPy, statsmodels</span></a>
+    <a class="row" href="https://github.com/iiTzKazuto/stellar-cluster-analyzer" target="_blank" rel="noopener">
+      <h3>Stellar Population & Cluster Analyzer</h3><p>An interactive 3D observatory that queries live ESA Gaia DR3 and SIMBAD catalogs and classifies stellar populations with Gaussian Mixture Models.</p><span class="tools">Python, Streamlit, Plotly, scikit-learn, Astropy</span></a>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Languages and libraries</h3><p>SQL, Python, NumPy, pandas, SciPy, SPSS, scikit-learn, Astropy, Matplotlib, Seaborn, Plotly, Streamlit</p></div>
+      <div><h3>Spreadsheets, BI, and databases</h3><p>Excel, Power BI, Tableau, MySQL, PostgreSQL</p></div>
+      <div><h3>Analytics methods</h3><p>Data cleaning, data analysis, data visualization, statistical simulation, predictive analytics, Six Sigma</p></div>
+      <div><h3>Marketing and strategy</h3><p>Marketing management, consumer behavior, SEO, copywriting, social media, campaign optimization, A/B testing</p></div>
+      <div><h3>Platforms</h3><p>Shopify, Meta Business Suite, Canva, Google Sheets, Jira, SAP Signavio, HTML, CSS</p></div>
+      <div><h3>Business</h3><p>Financial management, managerial accounting, communication, problem solving</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job"><div class="when">Oct 2026 – Nov 2026</div><div><h3>Data Collection & Research Intern</h3><p class="co">CCEL Office, New Era University</p><ul><li>Completing the first 100 hours of a required internship across marketing, public relations, and research</li><li>Entered and analyzed research data using SPSS</li><li>Built an Excel tracker for the NEU C.A.R.E.S donation drive</li><li>Led research and site canvassing for a tree-planting project</li></ul></div></div>
+    <div class="job"><div class="when">Feb 2026 – May 2026</div><div><h3>Marketing Staff</h3><p class="co">Games Haven Philippines</p><ul><li>Led data-informed marketing activities and day-to-day coordination</li><li>Supported social media content, product promotion, and customer engagement</li></ul></div></div>
+    <div class="job"><div class="when">Apr 2025 – Nov 2025</div><div><h3>Marketing Associate & Barista</h3><p class="co">Fresh Grinds Café</p><ul><li>Balanced customer service with marketing support (content and promotions)</li><li>Built communication and relationship skills in a fast-paced setting</li></ul></div></div>
+    <div class="job"><div class="when">2024 – 2025</div><div><h3>Founder</h3><p class="co">FurVanna, Shopify e-commerce</p><ul><li>Launched and ran an independent online store end-to-end</li><li>Managed listings, customer experience, SEO, and conversion-focused content</li></ul></div></div>
+    <div class="job"><div class="when">Apr 2024 – May 2024</div><div><h3>Inventory Associate</h3><p class="co">Mondelez</p><ul><li>Handled inventory and stock control with close attention to data accuracy</li></ul></div></div>
+    <div class="job"><div class="when">2018 – 2019</div><div><h3>Sales Associate</h3><p class="co">Family Business</p><ul><li>Built foundational sales and customer service skills in direct retail work</li></ul></div></div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li>Associate Data Analyst<span>DataCamp, Nov 2026</span></li>
+      <li>SQL Associate<span>DataCamp, Nov 2026</span></li>
+      <li>Six Sigma White Belt<span>Packt / Coursera, Dec 2026</span></li>
+      <li>Search Engine Optimization Professional Certificate<span>Moz</span></li>
+      <li>Social Media Marketing Professional Certificate<span>Hootsuite</span></li>
+      <li>Email Marketing Professional Certificate<span>Intuit Mailchimp</span></li>
+      <li>Digital Marketing Level III<span>TESDA</span></li>
+      <li>Power BI and Tableau Essential Training<span>LinkedIn Learning</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let's talk</h2>
+    <a class="mail" href="mailto:abraham.ramyramy@gmail.com">abraham.ramyramy@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/abraham-boncocan-004865194" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/iiTzKazuto" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+  <footer>© <span id="yr"></span> Abraham E. Boncocan</footer>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Hero: the tagline starts as scrambled data and resolves into the sentence. */
+  var tag = document.getElementById("tag"), text = tag.getAttribute("data-text");
+  var pool = "0123456789#%&@*+=<>/";
+  function scramble(){
+    var total = 1700, start = null;
+    function frame(t){
+      if(start === null) start = t;
+      var p = Math.min((t - start) / total, 1), out = "";
+      for(var i = 0; i < text.length; i++){
+        var c = text[i];
+        if(c === " " || i / text.length < p * 1.15 - .15) out += c;
+        else out += pool[Math.floor(Math.random() * pool.length)];
+      }
+      tag.textContent = out;
+      if(p < 1) requestAnimationFrame(frame); else tag.textContent = text;
+    }
+    requestAnimationFrame(frame);
+  }
+  if(!reduce) setTimeout(scramble, 350);
+
+  /* Impact numbers count up once, when they scroll into view. */
+  var nums = document.querySelectorAll(".num");
+  function fmt(v, el){
+    var dec = +el.dataset.dec || 0;
+    return v.toLocaleString("en-US", {minimumFractionDigits: dec, maximumFractionDigits: dec}) + (el.dataset.suffix || "");
+  }
+  function run(el){
+    var to = parseFloat(el.dataset.to), dur = 1400, s = null;
+    function step(t){
+      if(s === null) s = t;
+      var p = Math.min((t - s) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * e, el);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  nums.forEach(function(el){ el.textContent = fmt(parseFloat(el.dataset.to), el); });
+  if(!reduce && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ run(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold: .6});
+    nums.forEach(function(el){ el.textContent = fmt(0, el); io.observe(el); });
+  }
+})();
+</script>
+</body>
 </html>
