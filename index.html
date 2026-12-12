@@ -112,13 +112,22 @@ footer{padding:20px 0 44px;color:var(--mute);font-size:14px}
 .bgl i:nth-child(2){right:-14vmax;top:38vh;opacity:.06;animation-duration:34s;animation-delay:-9s}
 @keyframes fl{to{transform:translate(14vmax,10vmax) scale(1.2)}}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#tr{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none;mix-blend-mode:difference}
+#cur,#cd{position:fixed;left:0;top:0;pointer-events:none;z-index:95;border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease)}
+#cd{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
+#cur{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #fff}
+#cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:#fff}
+#cur.dn{width:18px;height:18px;margin:-9px 0 0 -9px}
+.fc,.fc *{cursor:none!important}
+.rip{position:fixed;z-index:95;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #fff;border-radius:50%;mix-blend-mode:difference;animation:rp .75s var(--ease) forwards}
+@keyframes rp{to{transform:scale(9);opacity:0}}
 @media(max-width:980px){.hg{grid-template-columns:1fr 1fr}.hg>div:first-child{grid-column:1/-1}.wd{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.hg{grid-template-columns:1fr}.about,.sk,.grid{grid-template-columns:1fr}.job{grid-template-columns:1fr}.certs{columns:1}.pill a{padding:8px 9px}.pill a.hide{display:none}.hero{padding-top:100px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.spark polyline{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
-<div id="pb"></div><div class="bgl" aria-hidden="true"><i></i><i></i></div><canvas id="bg" aria-hidden="true"></canvas>
+<div id="pb"></div><div class="bgl" aria-hidden="true"><i></i><i></i></div><canvas id="bg" aria-hidden="true"></canvas><canvas id="tr" aria-hidden="true"></canvas><div id="cur" aria-hidden="true"></div><div id="cd" aria-hidden="true"></div>
 <nav class="pill" aria-label="Primary">
   <a class="logo" href="#top">AB</a>
   <a href="#about" class="hide">About</a><a href="#impact" class="hide">Impact</a><a href="#work">Projects</a><a href="#skills" class="hide">Skills</a><a href="#experience">Experience</a>
@@ -142,4 +151,169 @@ footer{padding:20px 0 44px;color:var(--mute);font-size:14px}
   <div class="wd">
     <div class="card"><small>Currently</small><b>Data Collection & Research Intern</b><span class="s">CCEL Office, New Era University</span></div>
     <div class="card"><small>Latest project</small><b>Stellar Population & Cluster Analyzer</b><svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 15,28 30,30 45,18 60,22 75,10 90,14 105,5 120,8"/></svg></div>
-    <div class="card"><small>At a glance</small><div class="trio"><div>6<i>Projects</i></div><div>38<i>Queries</i></div><div>3<i>Certs</i></div></div></div
+    <div class="card"><small>At a glance</small><div class="trio"><div>6<i>Projects</i></div><div>38<i>Queries</i></div><div>3<i>Key certs</i></div></div></div>
+  </div>
+</div></div></header>
+
+<main class="wrap">
+  <section id="about"><h2 class="rv">About</h2>
+    <div class="about">
+      <div class="rv"><p>I study Marketing Management (BSBA, 137 units) and build my analytics skills in SQL, Python, Excel, and Power BI. My projects follow real workflows: clean the data, load it into a database, check it, and explain what it means for the business.</p>
+      <p>Before analytics, I ran sales, inventory, and e-commerce work, including founding FurVanna on Shopify. That is where I learned how market insight turns into strategy and measurable results.</p></div>
+      <p class="goal rv">Use data to understand customers, support smarter decisions, and drive growth.</p>
+    </div>
+  </section>
+
+  <section id="impact"><h2 class="rv">Impact</h2>
+    <div class="stats">
+      <div class="stat rv"><div class="num" data-to="16000" data-suffix="+">16,000+</div><p>rows of raw bank data cleaned and loaded into a 6-table MySQL database</p></div>
+      <div class="stat rv"><div class="num" data-to="38">38</div><p>SQL queries for reconciliation, fraud flags, and loan risk</p></div>
+      <div class="stat rv"><div class="num" data-to="22">22</div><p>accounts found that did not match their transactions</p></div>
+      <div class="stat rv"><div class="num" data-to="5.7" data-dec="1" data-suffix="x">5.7x</div><p>ROAS from organic search, against 0.18x from TikTok ads</p></div>
+    </div>
+    <p class="note">Business datasets in these projects are simulated. No real customers or companies.</p>
+  </section>
+
+  <section id="work"><h2 class="rv">Projects</h2>
+    <div class="chips" role="group" aria-label="Filter projects"><button class="chip on" data-f="all">All</button><button class="chip" data-f="sql">SQL</button><button class="chip" data-f="py">Python</button></div>
+    <div class="grid">
+      <a class="pc rv" data-t="sql" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/01-bank-operations-excel-to-mysql" target="_blank" rel="noopener"><span class="ix">01</span><div class="tl">Excel · MySQL</div><h3>Bank Operations: Messy Excel to MySQL</h3><p>Cleaned 16,000+ rows, loaded a 6-table database, and wrote 38 queries for reconciliation, fraud flags, and loan risk.</p><span class="bt">Details ↗</span></a>
+      <a class="pc rv" data-t="sql" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/02-marketing-analytics-database" target="_blank" rel="noopener"><span class="ix">02</span><div class="tl">MySQL</div><h3>Marketing Analytics Database</h3><p>Measured ROAS, CAC, customer segments, and A/B tests across 8 channels and 31 campaigns.</p><span class="bt">Details ↗</span></a>
+      <a class="pc rv" data-t="sql" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/03-fund-transaction-tracker" target="_blank" rel="noopener"><span class="ix">03</span><div class="tl">MySQL</div><h3>Fund and Transaction Tracker</h3><p>Built SQL checks that catch duplicate trades, wrong amounts, and oversold positions.</p><span class="bt">Details ↗</span></a>
+      <a class="pc rv" data-t="sql" href="https://github.com/iiTzKazuto/sql-data-analytics-portfolio/tree/main/04-employee-management-database" target="_blank" rel="noopener"><span class="ix">04</span><div class="tl">MySQL</div><h3>Employee Management Database</h3><p>Designed a 4-table HR and payroll database with keys, constraints, and reports.</p><span class="bt">Details ↗</span></a>
+      <a class="pc rv" data-t="py" href="https://github.com/iiTzKazuto/shopee-customer-reviews-analysis" target="_blank" rel="noopener"><span class="ix">05</span><div class="tl">Python · pandas · SciPy · statsmodels</div><h3>Shopee Reviews & Purchase Decision</h3><p>Tested how online reviews relate to purchase decisions with correlation, regression, and reliability checks (N=40 pilot).</p><span class="bt">Details ↗</span></a>
+      <a class="pc rv" data-t="py" href="https://github.com/iiTzKazuto/stellar-cluster-analyzer" target="_blank" rel="noopener"><span class="ix">06</span><div class="tl">Python · Streamlit · Plotly · scikit-learn</div><h3>Stellar Population & Cluster Analyzer</h3><p>A 3D observatory that queries live ESA Gaia DR3 and SIMBAD catalogs and classifies stellar populations with Gaussian Mixture Models.</p><span class="bt">Details ↗</span></a>
+    </div>
+  </section>
+
+  <section id="skills"><h2 class="rv">Skills</h2>
+    <div class="sk">
+      <div class="rv"><h3>Languages & libraries</h3><div class="tg"><span>SQL</span><span>Python</span><span>NumPy</span><span>pandas</span><span>SciPy</span><span>SPSS</span><span>scikit-learn</span><span>Astropy</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Streamlit</span></div></div>
+      <div class="rv"><h3>Spreadsheets, BI & databases</h3><div class="tg"><span>Excel</span><span>Power BI</span><span>Tableau</span><span>MySQL</span><span>PostgreSQL</span></div></div>
+      <div class="rv"><h3>Analytics methods</h3><div class="tg"><span>Data cleaning</span><span>Data analysis</span><span>Data visualization</span><span>Statistical simulation</span><span>Predictive analytics</span><span>Six Sigma</span></div></div>
+      <div class="rv"><h3>Marketing & strategy</h3><div class="tg"><span>Marketing management</span><span>Consumer behavior</span><span>SEO</span><span>Copywriting</span><span>Social media</span><span>Campaign optimization</span><span>A/B testing</span></div></div>
+      <div class="rv"><h3>Platforms</h3><div class="tg"><span>Shopify</span><span>Meta Business Suite</span><span>Canva</span><span>Google Sheets</span><span>Jira</span><span>SAP Signavio</span><span>HTML</span><span>CSS</span></div></div>
+      <div class="rv"><h3>Business</h3><div class="tg"><span>Financial management</span><span>Managerial accounting</span><span>Communication</span><span>Problem solving</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience"><h2 class="rv">Experience</h2>
+    <div class="job rv"><div class="when">Oct 2026 – Nov 2026</div><div><h3>Data Collection & Research Intern</h3><p class="co">CCEL Office, New Era University</p><ul><li>Completing the first 100 hours of a required internship across marketing, public relations, and research</li><li>Entered and analyzed research data using SPSS</li><li>Built an Excel tracker for the NEU C.A.R.E.S donation drive</li><li>Led research and site canvassing for a tree-planting project</li></ul></div></div>
+    <div class="job rv"><div class="when">Feb 2026 – May 2026</div><div><h3>Marketing Staff</h3><p class="co">Games Haven Philippines</p><ul><li>Led data-informed marketing activities and day-to-day coordination</li><li>Supported social media content, product promotion, and customer engagement</li></ul></div></div>
+    <div class="job rv"><div class="when">Apr 2025 – Nov 2025</div><div><h3>Marketing Associate & Barista</h3><p class="co">Fresh Grinds Café</p><ul><li>Balanced customer service with marketing support (content and promotions)</li><li>Built communication and relationship skills in a fast-paced setting</li></ul></div></div>
+    <div class="job rv"><div class="when">2024 – 2025</div><div><h3>Founder</h3><p class="co">FurVanna, Shopify e-commerce</p><ul><li>Launched and ran an independent online store end-to-end</li><li>Managed listings, customer experience, SEO, and conversion-focused content</li></ul></div></div>
+    <div class="job rv"><div class="when">Apr 2024 – May 2024</div><div><h3>Inventory Associate</h3><p class="co">Mondelez</p><ul><li>Handled inventory and stock control with close attention to data accuracy</li></ul></div></div>
+    <div class="job rv"><div class="when">2018 – 2019</div><div><h3>Sales Associate</h3><p class="co">Family Business</p><ul><li>Built foundational sales and customer service skills in direct retail work</li></ul></div></div>
+  </section>
+
+  <section id="certs"><h2 class="rv">Certifications</h2>
+    <ul class="certs rv">
+      <li>Associate Data Analyst<span>DataCamp, Nov 2026</span></li>
+      <li>SQL Associate<span>DataCamp, Nov 2026</span></li>
+      <li>Six Sigma White Belt<span>Packt / Coursera, Dec 2026</span></li>
+      <li>Search Engine Optimization Professional Certificate<span>Moz</span></li>
+      <li>Social Media Marketing Professional Certificate<span>Hootsuite</span></li>
+      <li>Email Marketing Professional Certificate<span>Intuit Mailchimp</span></li>
+      <li>Digital Marketing Level III<span>TESDA</span></li>
+      <li>Power BI and Tableau Essential Training<span>LinkedIn Learning</span></li>
+    </ul>
+  </section>
+
+  <section id="contact"><h2 class="rv">Let's talk</h2>
+    <a class="mail mag" href="mailto:abraham.ramyramy@gmail.com">abraham.ramyramy@gmail.com</a>
+    <div class="lk"><a class="mag" href="https://www.linkedin.com/in/abraham-boncocan-004865194" target="_blank" rel="noopener">LinkedIn</a><a class="mag" href="https://github.com/iiTzKazuto" target="_blank" rel="noopener">GitHub</a></div>
+  </section>
+  <footer>© <span id="yr"></span> Abraham E. Boncocan</footer>
+</main>
+
+<script>
+(function(){
+var d=document,root=d.documentElement,R=matchMedia("(prefers-reduced-motion: reduce)").matches,IO="IntersectionObserver" in window;
+root.classList.add("js");
+d.getElementById("yr").textContent=new Date().getFullYear();
+
+/* Portrait: turns to liquid chrome on hover, focus, or tap; a highlight follows the pointer */
+var ph=d.getElementById("ph"),img=ph.querySelector("img"),mono=ph.querySelector(".mono");
+if(img)img.addEventListener("load",function(){mono.style.display="none"});
+function chr(on){ph.classList.toggle("chrome",on)}
+ph.addEventListener("pointerenter",function(){chr(true)});
+ph.addEventListener("pointerleave",function(){chr(false)});
+ph.addEventListener("pointermove",function(e){var r=ph.getBoundingClientRect();ph.style.setProperty("--mx",(e.clientX-r.left)+"px");ph.style.setProperty("--my",(e.clientY-r.top)+"px")});
+ph.addEventListener("click",function(){chr(!ph.classList.contains("chrome"))});
+ph.addEventListener("focus",function(){chr(true)});ph.addEventListener("blur",function(){chr(false)});
+
+/* Magnetic links */
+if(!R)d.querySelectorAll(".mag").forEach(function(el){
+  el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();el.style.transform="translate("+(e.clientX-r.left-r.width/2)*.25+"px,"+(e.clientY-r.top-r.height/2)*.35+"px)"});
+  el.addEventListener("pointerleave",function(){el.style.transform=""})});
+
+/* Background: a network of data nodes that drift, link up, and reach for the pointer */
+var cv=d.getElementById("bg"),cx=cv.getContext("2d"),W,H,P=[],mx=-999,my=-999,dpr=Math.min(devicePixelRatio||1,2),run=true;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.min(80,Math.round(W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,z:.3+Math.random()*.9})}
+function frame(){cx.clearRect(0,0,W,H);var sy=scrollY,i,j,a,b,dx,dy,dist;
+  for(i=0;i<P.length;i++){a=P[i];if(!R){a.x+=a.vx;a.y+=a.vy;if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20}
+    a.px=a.x;a.py=((a.y-sy*.12*a.z)%H+H)%H}
+  for(i=0;i<P.length;i++){a=P[i];
+    for(j=i+1;j<P.length;j++){b=P[j];dx=a.px-b.px;dy=a.py-b.py;dist=dx*dx+dy*dy;if(dist<16900){cx.strokeStyle="rgba(10,12,16,"+(.16*(1-dist/16900))+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(a.px,a.py);cx.lineTo(b.px,b.py);cx.stroke()}}
+    dx=a.px-mx;dy=a.py-my;dist=dx*dx+dy*dy;
+    if(dist<32400){cx.strokeStyle="rgba(10,12,16,"+(.4*(1-dist/32400))+")";cx.beginPath();cx.moveTo(a.px,a.py);cx.lineTo(mx,my);cx.stroke();if(!R){a.x-=dx*.0016;a.y-=dy*.0016}}
+    cx.fillStyle="rgba(10,12,16,"+(.18+.3*a.z/1.2)+")";cx.beginPath();cx.arc(a.px,a.py,1.2+a.z*1.4,0,6.283);cx.fill()}
+  if(!R&&run)requestAnimationFrame(frame)}
+size();frame();
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();if(R)frame()},150)});
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener("pointerleave",function(){mx=my=-999});
+d.addEventListener("visibilitychange",function(){run=!d.hidden;if(run&&!R)frame()});
+
+/* Cursor: dot, trailing ring that grows on links, a fading ribbon, and tap ripples */
+if(!R){
+  var tr=d.getElementById("tr"),tc=tr.getContext("2d"),cur=d.getElementById("cur"),cd=d.getElementById("cd"),pts=[],rx=0,ry=0,qx=0,qy=0,fineP=matchMedia("(pointer: fine)").matches;
+  function tsize(){tr.width=innerWidth*dpr;tr.height=innerHeight*dpr;tc.setTransform(dpr,0,0,dpr,0,0)}
+  tsize();addEventListener("resize",tsize);
+  if(fineP)root.classList.add("fc");
+  addEventListener("pointermove",function(e){qx=e.clientX;qy=e.clientY;pts.push({x:qx,y:qy,t:performance.now()});if(fineP){cur.style.opacity=1;cd.style.opacity=1}},{passive:true});
+  d.addEventListener("pointerover",function(e){cur.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.ph,.pc")))});
+  d.addEventListener("pointerdown",function(e){cur.classList.add("dn");var r=d.createElement("i");r.className="rip";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";d.body.appendChild(r);setTimeout(function(){r.remove()},800)});
+  d.addEventListener("pointerup",function(){cur.classList.remove("dn")});
+  (function tl(t){
+    tc.clearRect(0,0,innerWidth,innerHeight);
+    while(pts.length&&t-pts[0].t>450)pts.shift();
+    tc.lineCap="round";
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],k=1-(t-b.t)/450;if(k<=0)continue;tc.strokeStyle="rgba(255,255,255,"+(k*.9)+")";tc.lineWidth=1+k*7;tc.beginPath();tc.moveTo(a.x,a.y);tc.lineTo(b.x,b.y);tc.stroke()}
+    rx+=(qx-rx)*.16;ry+=(qy-ry)*.16;
+    cur.style.transform="translate("+rx+"px,"+ry+"px)";cd.style.transform="translate("+qx+"px,"+qy+"px)";
+    requestAnimationFrame(tl)})(performance.now());
+}
+
+/* Scroll progress */
+var pb=d.getElementById("pb");
+function prog(){var m=root.scrollHeight-innerHeight;pb.style.transform="scaleX("+(m>0?scrollY/m:0)+")"}
+addEventListener("scroll",prog,{passive:true});prog();
+
+/* Active link in the pill nav */
+var links=[].slice.call(d.querySelectorAll(".pill a[href^='#']"));
+if(IO){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id&&!a.classList.contains("cta")&&!a.classList.contains("logo"))})})},{rootMargin:"-45% 0px -50% 0px"});
+  d.querySelectorAll("main section").forEach(function(s){so.observe(s)})}
+
+/* Blur-in reveal, staggered within each group */
+var rv=[].slice.call(d.querySelectorAll(".rv"));
+rv.forEach(function(el){var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains("rv")});el.style.setProperty("--d",(sib.indexOf(el)*90)+"ms")});
+function show(el){el.classList.add("in");setTimeout(function(){el.classList.remove("rv","in")},1700)}
+if(R||!IO)rv.forEach(function(el){el.classList.remove("rv")});
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}
+
+/* Impact numbers count up when seen */
+function fmt(v,el){var dec=+el.dataset.dec||0;return v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})+(el.dataset.suffix||"")}
+if(!R&&IO){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,to=parseFloat(el.dataset.to),s=null;io2.unobserve(el);
+  (function f(t){if(s===null)s=t;var p=Math.min((t-s)/1500,1);el.textContent=fmt(to*(1-Math.pow(1-p,3)),el);if(p<1)requestAnimationFrame(f)})(performance.now())})},{threshold:.7});
+  d.querySelectorAll(".num").forEach(function(el){el.textContent=fmt(0,el);io2.observe(el)})}
+
+/* Project filter */
+var chips=d.querySelectorAll(".chip"),cards=d.querySelectorAll(".pc");
+chips.forEach(function(c){c.addEventListener("click",function(){chips.forEach(function(x){x.classList.toggle("on",x===c)});
+  var i=0;cards.forEach(function(r){var ok=c.dataset.f==="all"||r.dataset.t===c.dataset.f;r.hidden=!ok;r.classList.remove("pop");if(ok){void r.offsetWidth;r.style.animationDelay=(i++*60)+"ms";r.classList.add("pop")}})})});
+})();
+</script>
+</body>
+</html>
