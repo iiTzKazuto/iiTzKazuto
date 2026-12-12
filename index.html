@@ -277,5 +277,10 @@ chips.forEach(function(c){c.addEventListener("click",function(){chips.forEach(fu
   rows.forEach(function(r,i){var ok=c.dataset.f==="all"||r.dataset.t===c.dataset.f;r.hidden=!ok;r.classList.remove("pop");if(ok){void r.offsetWidth;r.style.animationDelay=(i*50)+"ms";r.classList.add("pop")}})})});
 })();
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
+
