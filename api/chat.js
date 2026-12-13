@@ -84,7 +84,10 @@ VISITOR DETAILS (the visitor asked about themselves, so you may share these; say
         messages: [{ role: "system", content: system }, ...msgs]
       })
     });
-    if (!r.ok) return res.status(502).json({ error: "AI request failed" });
+    if (!r.ok) {
+      let detail = ""; try { detail = clean(await r.text(), 140); } catch (e) {}
+      return res.status(502).json({ error: "AI request failed", upstream: r.status, detail });
+    }
     const j = await r.json();
     const reply = clean(j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content, 1200).trim();
     if (!reply) return res.status(502).json({ error: "Empty reply" });
