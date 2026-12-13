@@ -517,14 +517,15 @@ d.querySelectorAll('a[href$="Abraham_Boncocan_Resume.pdf"]').forEach(function(a)
    [["contact","email","hire","reach"],"Email is best: abraham.ramyramy@gmail.com. LinkedIn and GitHub links are at the bottom of the page, and the resume is a button near the top."],
    [["school","study","education","university"],"A BSBA in Marketing Management at New Era University, with 137 units completed."],
    [["resume","cv"],"Tap the Download resume button near the top of the page."],
-   [["device","browser","know me","about me","know about","where am i","my location","who am i","track"],null]];
+   [["device","browser","know me","about me","know about","where am i","my location","who am i","track"],null],
+   [["who","about him","about abraham","yourself","tell me about"],"Abraham is a Marketing Management student at New Era University and a DataCamp Associate Data Analyst. He turns messy data into clear marketing decisions using SQL, Python, Excel, and Power BI. Ask about his projects, skills, or experience."]];
   function fallback(t){var s=t.toLowerCase();for(var i=0;i<KB.length;i++)for(var j=0;j<KB[i][0].length;j++)if(s.indexOf(KB[i][0][j])>-1)return KB[i][1]===null?mine():KB[i][1];
     return "I can answer questions about Abraham's projects, skills, experience, certifications, education, or how to contact him."}
   function ask(t){t=t.trim().slice(0,300);if(!t||busy)return;busy=true;say(t,"u");hist.push({role:"user",content:t});
-    var m=say("• • •","b t");
+    var m=say("• • •","b t"),why="";
     fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-6),ctx:ctx()})})
-    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.reply)throw 0;return j.reply})
-    .catch(function(){return fallback(t)})
+    .then(function(r){if(!r.ok)return r.text().then(function(x){why="HTTP "+r.status+" "+x.slice(0,180);throw 0});return r.json()}).then(function(j){if(!j.reply){why="empty reply";throw 0}return j.reply})
+    .catch(function(){var a=fallback(t);return /[?&]debug/.test(location.search)?a+"\n\n[debug] AI not reached: "+(why||"network error"):a})
     .then(function(a){m.className="b";m.textContent=a;hist.push({role:"assistant",content:a});hist=hist.slice(-6);while(hist.length&&hist[0].role!=="user")hist.shift();busy=false;lg.scrollTop=lg.scrollHeight})}
   ["What has he built?","His skills","Experience","How can I contact him?","What do you know about me?"].forEach(function(t){var b=d.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){ask(t)};sg.appendChild(b)});
   function open(){ai.classList.add("open");if(!lg.children.length)say("Hi! I'm the AI assistant on Abraham's site. Ask me about his projects, skills, or experience.","b");setTimeout(function(){q.focus()},50)}
